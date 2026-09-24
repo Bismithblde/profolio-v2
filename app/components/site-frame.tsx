@@ -28,25 +28,18 @@ function SiteNav() {
   const backdropRef = useRef<HTMLSpanElement>(null);
   const activeLinkRef = useRef<HTMLElement | null>(null);
 
-  const setCompensatedRadius = (backdrop: HTMLElement) => {
-    const currentScale = Math.max(Number(gsap.getProperty(backdrop, "scaleX")) || 1, 0.001);
-    const radiusY = backdrop.offsetHeight / 2;
-    const radiusX = radiusY / currentScale;
-    backdrop.style.borderRadius = `${radiusX}px / ${radiusY}px`;
-  };
-
-  const animateBackdrop = (scaleX: number, x: number) => {
+  const animateBackdrop = (widthPercent: number, leftPercent: number) => {
     const backdrop = backdropRef.current;
     if (!backdrop) return;
 
     gsap.killTweensOf(backdrop);
     gsap.to(backdrop, {
-      x,
-      scaleX,
+      // Resize the pill itself so its rounded edges aren't scaled as a texture.
+      width: `${widthPercent}%`,
+      left: `${leftPercent}%`,
       duration: 0.58,
       ease: "power3.inOut",
       overwrite: true,
-      onUpdate: () => setCompensatedRadius(backdrop),
     });
   };
 
@@ -64,14 +57,14 @@ function SiteNav() {
       ? navBounds.height
       : labelBounds.width + horizontalPadding * 2;
     const targetCenter = labelBounds.left - navBounds.left + labelBounds.width / 2;
-    const targetScale = targetWidth / navBounds.width;
-    const targetX = targetCenter - navBounds.width / 2;
-
-    animateBackdrop(targetScale, targetX);
+    animateBackdrop(
+      (targetWidth / navBounds.width) * 100,
+      ((targetCenter - targetWidth / 2) / navBounds.width) * 100,
+    );
   };
 
   const expandBackdrop = () => {
-    animateBackdrop(1, 0);
+    animateBackdrop(100, 0);
   };
 
   return (
@@ -304,6 +297,20 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
     }, 120);
 
     const context = gsap.context(() => {
+      const cat = document.querySelector<HTMLElement>(".hero-cat");
+      if (cat) {
+        gsap.to(cat, {
+          opacity: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".hero",
+            start: "top top",
+            end: "top -35%",
+            scrub: true,
+          },
+        });
+      }
+
       gsap.utils.toArray<HTMLElement>("[data-animate]").forEach((element) => {
         gsap.from(element, {
           y: 28,
@@ -317,18 +324,6 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
         });
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-project-row]").forEach((row, index) => {
-        gsap.from(row, {
-          x: window.innerWidth <= 680 ? 0 : index % 2 === 0 ? -22 : 22,
-          duration: 0.75,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: row,
-            start: "top 92%",
-            once: true,
-          },
-        });
-      });
     });
 
     const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 100);

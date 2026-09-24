@@ -18,7 +18,7 @@
 
 :root {
   --paper: #f7f5f0;
-  --surface: #e4e4df;
+  --surface: #b2bec4;
   --ink: #303934;
   --ink-soft: #59615c;
   --moss: #778176;
@@ -39,7 +39,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background: var(--paper);
 }
 
@@ -118,7 +117,7 @@ button:focus-visible {
 
 /* Shared navigation */
 .nav-position {
-  position: absolute;
+  position: fixed;
   z-index: 40;
   top: clamp(1.25rem, 3.5vw, 2.5rem);
   left: 50%;
@@ -146,13 +145,13 @@ button:focus-visible {
 .nav-backdrop {
   position: absolute;
   z-index: -1;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
   border-radius: 999px;
   background: var(--surface);
   pointer-events: none;
-  transform: scaleX(1);
-  transform-origin: center;
-  will-change: transform;
 }
 
 .site-nav a {
@@ -234,6 +233,17 @@ button:focus-visible {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
 }
 
+.hero-cat {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  width: clamp(480px, 50vw, 720px);
+  height: auto;
+  transform: translate(-12%, 18%);
+  pointer-events: none;
+}
+
 .hero-inner {
   position: relative;
   z-index: 1;
@@ -243,6 +253,13 @@ button:focus-visible {
   min-height: 100dvh;
   padding-top: clamp(12rem, 23vh, 20rem);
   padding-bottom: clamp(4rem, 7vh, 6rem);
+}
+
+.hero-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(22rem, 0.8fr);
+  gap: clamp(4rem, 9vw, 10rem);
+  align-items: center;
 }
 
 .display-name {
@@ -287,17 +304,36 @@ button:focus-visible {
   padding-top: 0;
 }
 
-.kinetic-line,
-.hero-summary {
+.kinetic-line {
   margin: 0;
   font-size: clamp(1.65rem, 2.4vw, 2.35rem);
   letter-spacing: -0.035em;
   line-height: 1.2;
 }
 
-.hero-summary {
-  max-width: 40rem;
-  color: var(--ink-soft);
+.hero-specialties {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  margin: 1rem 0;
+  padding-left: 1.2em;
+  color: var(--ink);
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  line-height: 1.5;
+  list-style-type: disc;
+  list-style-position: outside;
+}
+
+.hero-solutions {
+  margin: 0;
+  font-size: clamp(2.4rem, 4.75vw, 4.75rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.hero-heading .identity-note {
+  margin-top: 0;
 }
 
 .identity-note {
@@ -319,14 +355,39 @@ button:focus-visible {
   margin: 0;
 }
 
-.identity-mark {
-  width: 2.55rem;
-  height: 2.55rem;
-  border-radius: 0.45rem;
-  object-fit: cover;
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+  background: #e5e8df;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.hero-badge svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .wayfinding {
+  font-family: var(--font-sans);
+  font-weight: 500;
   display: grid;
   gap: 0.35rem;
 }
@@ -350,8 +411,13 @@ button:focus-visible {
 }
 
 .wayfinding-glyph {
-  font-family: var(--font-sans);
-  font-size: 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .projects {
@@ -708,6 +774,15 @@ button:focus-visible {
 }
 
 @media (max-width: 960px) {
+  .hero-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+  }
+
+  .hero-cat {
+    width: 360px;
+  }
+
   .hero-details,
   .about-intro-grid {
     grid-template-columns: 1fr;
@@ -717,7 +792,7 @@ button:focus-visible {
   .hero-inner {
     justify-content: flex-start;
     padding-top: 10rem;
-    padding-bottom: 4rem;
+    padding-bottom: 6rem;
   }
 
   .hero-details {
