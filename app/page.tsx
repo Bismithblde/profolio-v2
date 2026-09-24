@@ -89,7 +89,13 @@ export default function Home() {
                 <li>AI engineering</li>
                 <li>Full-stack development</li>
               </ul>
-              <p className="hero-solutions">SOLUTIONS</p>
+              <p className="hero-solutions" aria-label="Solutions">
+                {Array.from("SOLUTIONS").map((letter, index) => (
+                  <span className="solution-letter" aria-hidden="true" key={index}>
+                    {letter}
+                  </span>
+                ))}
+              </p>
 
             </div>
 

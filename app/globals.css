@@ -332,6 +332,10 @@ button:focus-visible {
   line-height: 1;
 }
 
+.solution-letter {
+  display: inline-block;
+}
+
 .hero-heading .identity-note {
   margin-top: 0;
 }

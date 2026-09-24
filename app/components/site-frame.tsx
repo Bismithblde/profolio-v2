@@ -193,6 +193,8 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       const firstName = gsap.utils.toArray<HTMLElement>(".name-line:first-child .name-letter");
       const lastName = gsap.utils.toArray<HTMLElement>(".name-line:last-child .name-letter");
       const phrases = gsap.utils.toArray<HTMLElement>(".kinetic-phrase");
+      const solutionLetters = gsap.utils.toArray<HTMLElement>(".solution-letter");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const timeline = gsap.timeline({ defaults: { overwrite: "auto" } });
 
       gsap.set(loader, { yPercent: 0, autoAlpha: 1 });
@@ -201,6 +203,14 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
         gsap.set(nameLines, { overflow: "clip" });
         gsap.set([...firstName, ...lastName], { yPercent: 118 });
         gsap.set(phrases, { yPercent: 115 });
+        if (!reduceMotion) {
+          gsap.set(solutionLetters, {
+            yPercent: 65,
+            opacity: 0,
+            color: "transparent",
+            webkitTextStroke: "1px var(--ink)",
+          });
+        }
       }
 
       timeline
@@ -247,6 +257,23 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
             { clearProps: "transform" },
             3.1,
           );
+        if (!reduceMotion) {
+          timeline.to(solutionLetters, {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.7,
+            stagger: 0.065,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          }, 2.85);
+          timeline.to(solutionLetters, {
+            color: "var(--ink)",
+            duration: 0.45,
+            stagger: 0.065,
+            ease: "power2.inOut",
+            clearProps: "color,webkitTextStroke",
+          }, 3.1);
+        }
       }
     }, shell);
 
