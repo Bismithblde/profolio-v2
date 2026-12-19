@@ -302,6 +302,30 @@ button:focus-visible {
   line-height: 1.2;
 }
 
+.kinetic-phrase {
+  position: relative;
+  isolation: isolate;
+}
+
+.kinetic-phrase::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 54% 0 15%;
+  background: var(--surface);
+  clip-path: polygon(0 21%, 99% 0, 97% 43%, 100% 74%, 1% 100%, 2% 61%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 230ms var(--ease-out);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .phrase-clip:hover .kinetic-phrase::before {
+    transform: scaleX(1);
+  }
+}
+
 .hero-specialties {
   font-family: var(--font-sans);
   font-weight: 500;

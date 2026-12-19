@@ -82,13 +82,13 @@ export default function Home() {
             <div className="hero-introduction">
               <p className="kinetic-line" aria-label="I build. I design. I ship.">
                 <span className="phrase-clip inline-block overflow-clip align-bottom" aria-hidden="true">
-                  <span className="kinetic-phrase inline-block transition-[color,transform] duration-300 ease-[var(--ease-out)] hover:translate-x-[0.08em] hover:text-[var(--ink-soft)]">I build.</span>
+                  <span className="kinetic-phrase inline-block">I build.</span>
                 </span>{" "}
                 <span className="phrase-clip inline-block overflow-clip align-bottom" aria-hidden="true">
-                  <span className="kinetic-phrase inline-block text-[var(--accent)] transition-[color,transform] duration-300 ease-[var(--ease-out)] hover:translate-x-[0.08em] hover:text-[var(--ink-soft)]">I design.</span>
+                  <span className="kinetic-phrase inline-block text-[var(--accent)]">I design.</span>
                 </span>{" "}
                 <span className="phrase-clip inline-block overflow-clip align-bottom" aria-hidden="true">
-                  <span className="kinetic-phrase inline-block transition-[color,transform] duration-300 ease-[var(--ease-out)] hover:translate-x-[0.08em] hover:text-[var(--ink-soft)]">I ship.</span>
+                  <span className="kinetic-phrase inline-block">I ship.</span>
                 </span>
               </p>
               <ul className="hero-specialties">
