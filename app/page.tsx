@@ -54,21 +54,21 @@ export default function Home() {
   return (
     <>
       <section className="hero page-section" aria-labelledby="hero-title">
-        <Image
-          className="hero-cat"
-          src="/cat-laptop.png"
-          alt=""
-          width={1536}
-          height={1024}
-          sizes="(max-width: 960px) 360px, (max-width: 1440px) 50vw, 720px"
-          priority
-        />
         <div className="page-container hero-inner">
           <div className="hero-heading">
             <h1 id="hero-title" className="display-name" aria-label="Ryan Chen">
               <NameLine>Ryan</NameLine>
               <NameLine>Chen</NameLine>
             </h1>
+            <Image
+              className="hero-cat"
+              src="/cat-laptop.png"
+              alt=""
+              width={1536}
+              height={1024}
+              sizes="(max-width: 960px) 45vw, (max-width: 1600px) 32vw, 480px"
+              priority
+            />
           </div>
 
           <div className="hero-details">
