@@ -1,4 +1,4 @@
-import Image from "next/image";
+import TypingCat from "./components/typing-cat";
 import Experience from "./components/experience";
 
 const projects = [
@@ -67,15 +67,7 @@ export default function Home() {
               <NameLine>Ryan</NameLine>
               <NameLine>Chen</NameLine>
             </h1>
-            <Image
-              className="hero-cat"
-              src="/cat-laptop.png"
-              alt=""
-              width={1536}
-              height={1024}
-              sizes="(max-width: 960px) 45vw, (max-width: 1600px) 32vw, 480px"
-              priority
-            />
+            <TypingCat />
           </div>
 
           <div className="hero-details">

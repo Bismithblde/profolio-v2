@@ -1,0 +1,61 @@
+.cat {
+  position: relative;
+}
+
+.drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.paw {
+  transform-origin: 320px 250px;
+}
+
+.ticks {
+  opacity: 0;
+}
+
+.cat[data-typing] .paw {
+  animation: tap 540ms ease-in-out infinite;
+}
+
+.cat[data-typing] .ticks {
+  animation: click 540ms linear infinite;
+}
+
+@keyframes tap {
+  0%,
+  42%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-16deg);
+  }
+  33%,
+  77% {
+    transform: rotate(3deg);
+  }
+  60% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes click {
+  0%,
+  30%,
+  48%,
+  74%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+  33%,
+  39%,
+  77%,
+  83% {
+    opacity: 1;
+  }
+}

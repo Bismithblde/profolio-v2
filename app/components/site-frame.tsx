@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import BrushTrail from "./brush-trail";
+import SnowTrail from "./snow-trail";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
@@ -343,9 +343,9 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
           opacity: 0,
           ease: "none",
           scrollTrigger: {
-            trigger: ".hero",
-            start: "top top",
-            end: "top -35%",
+              trigger: cat,
+              start: "center top",
+              end: "bottom top",
             scrub: true,
           },
         });
@@ -383,7 +383,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       <PageLoader />
       <Cursor />
       <SiteNav />
-      <BrushTrail />
+      <SnowTrail />
       <div id="smooth-wrapper">
         <div id="smooth-content">{children}</div>
       </div>
