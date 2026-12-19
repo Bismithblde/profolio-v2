@@ -118,7 +118,7 @@ export default function AboutPage() {
                 </div>
                 <div className="fact-image overflow-hidden rounded-[1.2rem] md:rounded-[1.5rem]">
                   <Image
-                    className="block aspect-video h-auto w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] motion-reduce:transition-none md:group-hover:scale-[1.015]"
+                    className="block aspect-video h-auto w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] md:group-hover:scale-[1.015]"
                     src={fact.image}
                     alt={fact.alt}
                     width={fact.width}

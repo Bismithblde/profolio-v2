@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BrushTrail from "./brush-trail";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
@@ -382,6 +383,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       <PageLoader />
       <Cursor />
       <SiteNav />
+      <BrushTrail />
       <div id="smooth-wrapper">
         <div id="smooth-content">{children}</div>
       </div>
