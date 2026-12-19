@@ -23,10 +23,10 @@
   font:
     italic 1.05rem Georgia,
     serif;
-  color: #676d63;
+  color: var(--ink-soft);
 }
 .company {
-  font-size: clamp(2rem, 3.45vw, 3.4rem);
+  font-size: clamp(1.875rem, 3.2vw, 3.125rem);
   line-height: 1.15;
   font-weight: 400;
   letter-spacing: -0.045em;
@@ -37,7 +37,7 @@
 }
 .roles button[aria-pressed="true"] .company {
   font-style: italic;
-  color: #61744f;
+  color: var(--accent);
 }
 .arrow {
   position: absolute;
@@ -46,13 +46,13 @@
   height: 33.3333%;
   display: grid;
   align-items: center;
-  color: #61744f;
+  color: var(--accent);
   font: 2rem Georgia;
   transition: transform 0.44s var(--ease-out);
   pointer-events: none;
 }
 .panel {
-  background: #e6eadf;
+  background: var(--sky);
   border-radius: 26px;
   padding: 1.5rem 7% 2rem;
   align-self: stretch;
@@ -89,7 +89,7 @@
 .caption {
   display: grid;
   text-align: center;
-  color: #526347;
+  color: #375878;
   font:
     italic clamp(1rem, 1.4vw, 1.2rem) Georgia,
     serif;
@@ -116,7 +116,7 @@
   display: none;
 }
 .stories h3 {
-  font-size: clamp(2rem, 2.85vw, 2.75rem);
+  font-size: clamp(1.875rem, 2.65vw, 2.55rem);
   font-weight: 400;
   letter-spacing: -0.045em;
   line-height: 1.06;
@@ -146,12 +146,12 @@
     display: none;
   }
   .company {
-    font-size: clamp(1.12rem, 4.45vw, 2rem);
+    font-size: clamp(1.1rem, 4.2vw, 1.875rem);
   }
   .mobileRole {
     display: block;
     font-size: 0.875rem;
-    color: #526347;
+    color: #375878;
     margin-bottom: 0.8rem;
   }
   .panel {
@@ -167,7 +167,7 @@
   }
 }
 .ink {
-  stroke: #60784e;
+  stroke: #467eae;
   stroke-width: 3;
   stroke-dasharray: 1;
   animation: draw 0.65s 2.65s both;
@@ -232,7 +232,7 @@
   animation: shift 4.2s both;
 }
 .cut {
-  fill: #bbc8ae;
+  fill: var(--sky-shadow);
   stroke: none;
 }
 

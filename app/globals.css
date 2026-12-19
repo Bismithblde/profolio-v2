@@ -18,10 +18,12 @@
 
 :root {
   --paper: #f7f5f0;
-  --surface: #b2bec4;
-  --ink: #303934;
-  --ink-soft: #59615c;
-  --moss: #778176;
+  --surface: #c4e3fa;
+  --sky: #dcefff;
+  --sky-shadow: #a8ceeb;
+  --ink: #293744;
+  --ink-soft: #536472;
+  --accent: #456989;
   --line: rgba(48, 57, 52, 0.16);
   --page-gutter: clamp(1.25rem, 7vw, 8rem);
   --page-width: 83.5rem;
@@ -106,7 +108,7 @@ button:focus-visible {
 
 .utility-label {
   margin: 0;
-  color: var(--moss);
+  color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 600;
@@ -234,7 +236,7 @@ button:focus-visible {
 }
 
 .hero-cat {
-  filter: drop-shadow(4px 6px 0 #d1dac5);
+  filter: drop-shadow(4px 6px 0 var(--sky-shadow));
   rotate: -1.5deg;
   width: 100%;
   height: auto;
@@ -361,7 +363,7 @@ button:focus-visible {
   gap: 0.4rem;
   padding: 0.5rem 0.85rem;
   border-radius: 999px;
-  background: #e5e8df;
+  background: var(--sky);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 0.875rem;
@@ -401,7 +403,7 @@ button:focus-visible {
 }
 
 .wayfinding a:hover {
-  color: var(--moss);
+  color: var(--accent);
   transform: translateX(0.35rem);
 }
 
@@ -449,7 +451,7 @@ button:focus-visible {
 
 .project-row {
   display: grid;
-  grid-template-columns: 2rem 1.4fr 1.3fr 1fr auto;
+  grid-template-columns: 2rem 1.4fr 1.3fr 1fr 12rem;
   gap: clamp(1rem, 1.8vw, 2rem);
   align-items: center;
   min-height: 10rem;
@@ -461,13 +463,13 @@ button:focus-visible {
 
 .project-row:hover,
 .project-row:focus-within {
-  background: #e6eadf;
-  box-shadow: 4px 5px 0 #c4cfb7;
+  background: var(--sky);
+  box-shadow: 4px 5px 0 var(--sky-shadow);
 }
 
 .project-row h3 {
   margin: 0;
-  font-size: clamp(2.1rem, 3.3vw, 3.5rem);
+  font-size: clamp(1.95rem, 3.05vw, 3.25rem);
   font-weight: 400;
   letter-spacing: -0.045em;
   line-height: 0.98;
@@ -482,7 +484,7 @@ button:focus-visible {
 .project-index,
 .project-stack {
   margin: 0;
-  color: var(--moss);
+  color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
@@ -523,7 +525,7 @@ button:focus-visible {
 
 .project-links a:hover,
 .footer-links a:hover {
-  color: var(--moss);
+  color: var(--accent);
 }
 
 .project-links a:hover span,
@@ -610,9 +612,9 @@ button:focus-visible {
   position: relative;
   align-self: start;
   padding: clamp(1.5rem, 3vw, 3rem);
-  background: #e6eadf;
+  background: var(--sky);
   border-radius: 1.4rem;
-  box-shadow: 5px 6px 0 #c4cfb7;
+  box-shadow: 5px 6px 0 var(--sky-shadow);
 }
 
 .about-aside::before {
@@ -630,7 +632,7 @@ button:focus-visible {
 .fact-image {
   align-self: center;
   rotate: -1.25deg;
-  box-shadow: 6px 7px 0 #c4cfb7;
+  box-shadow: 6px 7px 0 var(--sky-shadow);
 }
 
 article:nth-child(even) .fact-image {
@@ -646,7 +648,7 @@ article:nth-child(even) .fact-image {
   right: -1.5%;
   width: 103%;
   height: .16em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cpath d='M3 12 Q109 0 216 5 T297 8' stroke='%238a9d74' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cpath d='M3 12 Q109 0 216 5 T297 8' stroke='%237cb4e1' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
 .about-anchor-nav a {
@@ -659,12 +661,12 @@ article:nth-child(even) .fact-image {
 }
 
 .about-anchor-nav a:hover {
-  color: var(--moss);
+  color: var(--accent);
   transform: translateX(0.3rem);
 }
 
 .about-anchor-nav span {
-  color: var(--moss);
+  color: var(--accent);
   font-family: var(--font-sans);
   font-size: 0.9rem;
 }
@@ -677,7 +679,7 @@ article:nth-child(even) .fact-image {
 
 .status-list dt {
   margin-bottom: 0.45rem;
-  color: var(--moss);
+  color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 650;

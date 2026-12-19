@@ -85,7 +85,7 @@ export default function Home() {
                   <span className="kinetic-phrase inline-block transition-[color,transform] duration-300 ease-[var(--ease-out)] hover:translate-x-[0.08em] hover:text-[var(--ink-soft)]">I build.</span>
                 </span>{" "}
                 <span className="phrase-clip inline-block overflow-clip align-bottom" aria-hidden="true">
-                  <span className="kinetic-phrase inline-block text-[var(--moss)] transition-[color,transform] duration-300 ease-[var(--ease-out)] hover:translate-x-[0.08em] hover:text-[var(--ink-soft)]">I design.</span>
+                  <span className="kinetic-phrase inline-block text-[var(--accent)] transition-[color,transform] duration-300 ease-[var(--ease-out)] hover:translate-x-[0.08em] hover:text-[var(--ink-soft)]">I design.</span>
                 </span>{" "}
                 <span className="phrase-clip inline-block overflow-clip align-bottom" aria-hidden="true">
                   <span className="kinetic-phrase inline-block transition-[color,transform] duration-300 ease-[var(--ease-out)] hover:translate-x-[0.08em] hover:text-[var(--ink-soft)]">I ship.</span>
