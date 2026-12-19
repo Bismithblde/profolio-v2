@@ -89,7 +89,7 @@
 .caption {
   display: grid;
   text-align: center;
-  color: #375878;
+  color: #455e6b;
   font:
     italic clamp(1rem, 1.4vw, 1.2rem) Georgia,
     serif;
@@ -151,7 +151,7 @@
   .mobileRole {
     display: block;
     font-size: 0.875rem;
-    color: #375878;
+    color: #455e6b;
     margin-bottom: 0.8rem;
   }
   .panel {
@@ -167,7 +167,7 @@
   }
 }
 .ink {
-  stroke: #467eae;
+  stroke: #587889;
   stroke-width: 3;
   stroke-dasharray: 1;
   animation: draw 0.65s 2.65s both;

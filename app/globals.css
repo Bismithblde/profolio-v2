@@ -18,12 +18,12 @@
 
 :root {
   --paper: #f7f5f0;
-  --surface: #c4e3fa;
-  --sky: #dcefff;
-  --sky-shadow: #a8ceeb;
-  --ink: #293744;
-  --ink-soft: #536472;
-  --accent: #456989;
+  --surface: #c7d6dd;
+  --sky: #dfe8ec;
+  --sky-shadow: #b9cad1;
+  --ink: #30393c;
+  --ink-soft: #5c666a;
+  --accent: #4e6977;
   --line: rgba(48, 57, 52, 0.16);
   --page-gutter: clamp(1.25rem, 7vw, 8rem);
   --page-width: 83.5rem;
@@ -648,7 +648,7 @@ article:nth-child(even) .fact-image {
   right: -1.5%;
   width: 103%;
   height: .16em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cpath d='M3 12 Q109 0 216 5 T297 8' stroke='%237cb4e1' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cpath d='M3 12 Q109 0 216 5 T297 8' stroke='%238da6b3' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
 .about-anchor-nav a {

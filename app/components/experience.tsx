@@ -28,7 +28,7 @@ function Marketplace() {
                 d="M-73 131L0 77 73 131V218H-73Z"
               />
               <g className={i === 1 ? styles.chosen : undefined}>
-                <path fill="#bdddf8" d="M-73 131L0 77 73 131V218H-73Z" />
+                <path fill="#c6d6dc" d="M-73 131L0 77 73 131V218H-73Z" />
                 <svg
                   x="-65"
                   y="0"
@@ -62,7 +62,7 @@ function Marketplace() {
                 </svg>
                 <path fill="#f8f6ed" d="M-73 131L0 177 73 131V218H-73Z" />
                 <path d="M-73 218L-12 170M73 218L12 170" />
-                <circle cy="176" r="10" fill="#91c3ef" />
+                <circle cy="176" r="10" fill="#9cb5c1" />
               </g>
             </g>
           </g>
@@ -125,7 +125,7 @@ function Editorial() {
         <rect x="192" y="24" width="136" height="180" rx="2" fill="#faf9f3" />
         <path d="M211 49H284M211 56H258M211 118H306M211 129H298M211 140H306M211 151H280" />
         <g className={styles.enter} style={{ animationDelay: "1.66s" }}>
-          <path fill="#b0d6fb" d="M211 103V68H306V103Z" />
+          <path fill="#bfced6" d="M211 103V68H306V103Z" />
           <path d="M211 102l24 -20 22 18 17 -12 15 14" />
           <circle cx="288" cy="78" r="4" />
         </g>
