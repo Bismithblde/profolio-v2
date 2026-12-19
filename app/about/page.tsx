@@ -29,10 +29,10 @@ const facts = [
 ];
 
 const skills = [
-  ["Frontend engineering", "Placeholder description for building responsive and accessible interfaces."],
-  ["Backend systems", "Placeholder description for APIs, data modeling, and reliable services."],
-  ["Product thinking", "Placeholder description for turning user needs into focused product decisions."],
-  ["Interaction and motion", "Placeholder description for purposeful animation and polished feedback."],
+  ["Frontend engineering", "At Necessary Behavior, I built dashboards where writers and designers could track drafts, artwork, and approvals in one place."],
+  ["Backend systems", "I built a concurrent key-value store in C++ and tested whether acknowledged writes survived simulated crashes."],
+  ["Product thinking", "For Interlink, I started with a problem commuter students face. Even when you share interests, you still need a time when you’re both on campus."],
+  ["Interaction and motion", "I use motion to explain how things work, like the sealed bids opening and the winning offer lifting out of the lineup on my homepage."],
 ];
 
 const goals = [
@@ -116,7 +116,7 @@ export default function AboutPage() {
                     {fact.description}
                   </p>
                 </div>
-                <div className="overflow-hidden rounded-[1.2rem] md:rounded-[1.5rem]">
+                <div className="fact-image overflow-hidden rounded-[1.2rem] md:rounded-[1.5rem]">
                   <Image
                     className="block aspect-video h-auto w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] motion-reduce:transition-none md:group-hover:scale-[1.015]"
                     src={fact.image}

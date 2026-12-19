@@ -1,18 +1,25 @@
 import Image from "next/image";
+import Experience from "./components/experience";
 
 const projects = [
   {
     title: "WAL Project",
-    description: "Concurrent Windows TCP key-value database with durable batched writes.",
+    description: "A concurrent key-value store that recovered acknowledged writes after simulated crashes.",
     stack: "C++17 / WinSock2 / WSAPoll / RESP2 / WAL",
     github: "https://github.com/Bismithblde/WAL-Project",
   },
   {
     title: "Interlink",
-    description: "Student matching by class, interest, and schedule.",
+    description: "Helps commuter students find classmates with shared interests and time to meet.",
     stack: "React / Express / PostgreSQL / Redis / OpenAI",
     live: "https://interlink-web.vercel.app/",
     github: "https://github.com/Bismithblde/Interlink_web",
+  },
+  {
+    title: "BlockedNYC",
+    description: "Maps street closures in New York City and routes pedestrians around them.",
+    stack: "Next.js / OpenRouteService / PWA",
+    github: "https://github.com/Bismithblde/divhacks",
   },
   {
     title: "Flash",
@@ -21,8 +28,8 @@ const projects = [
     github: "https://github.com/Bismithblde/popquiz",
   },
   {
-    title: "Ecocart",
-    description: "Evidence-backed sustainability research.",
+    title: "EcoCart",
+    description: "Search 200,000 products and compare the evidence behind sustainability scores.",
     stack: "Next.js / OpenAI / Supabase / Pinecone",
     live: "https://ecocart.rychen.dev/",
     github: "https://github.com/Bismithblde/EcoCart",
@@ -146,6 +153,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Experience />
 
       <section id="work" className="projects page-section" aria-labelledby="work-title">
         <div className="page-container">

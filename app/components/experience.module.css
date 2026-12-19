@@ -1,0 +1,277 @@
+.section {
+  padding-top: clamp(5rem, 9vw, 9rem);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.97fr) minmax(0, 1.1fr);
+  gap: 5vw;
+  margin-top: clamp(2.5rem, 4vw, 4rem);
+}
+.roles {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+}
+.roles button {
+  display: grid;
+  text-align: left;
+  align-content: center;
+  padding: 1rem 2.5rem 1rem 0;
+  gap: 0.35rem;
+}
+.date {
+  font:
+    italic 1.05rem Georgia,
+    serif;
+  color: #676d63;
+}
+.company {
+  font-size: clamp(2rem, 3.45vw, 3.4rem);
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+.job,
+.mobileRole {
+  font: 400 1rem/1.35 var(--font-sans);
+}
+.roles button[aria-pressed="true"] .company {
+  font-style: italic;
+  color: #61744f;
+}
+.arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 33.3333%;
+  display: grid;
+  align-items: center;
+  color: #61744f;
+  font: 2rem Georgia;
+  transition: transform 0.44s var(--ease-out);
+  pointer-events: none;
+}
+.panel {
+  background: #e6eadf;
+  border-radius: 26px;
+  padding: 1.5rem 7% 2rem;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+.scene {
+  display: block;
+}
+.scene[data-ready="false"] * {
+  animation-play-state: paused;
+}
+.scene > svg {
+  width: 100%;
+  height: auto;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.scene text {
+  stroke: none;
+  fill: var(--ink);
+  font:
+    22px Georgia,
+    serif;
+  text-anchor: middle;
+}
+.scene text[font-style="italic"] {
+  font-style: italic;
+}
+.caption {
+  display: grid;
+  text-align: center;
+  color: #526347;
+  font:
+    italic clamp(1rem, 1.4vw, 1.2rem) Georgia,
+    serif;
+  margin-bottom: 1.6rem;
+}
+.caption span {
+  grid-area: 1/1;
+  animation: caption 1.65s both;
+}
+.caption span:last-child {
+  animation: appear 0.4s both;
+}
+/* All stories size one grid cell so selecting a shorter story cannot shift the page. */
+.stories {
+  display: grid;
+}
+.stories > div {
+  grid-area: 1/1;
+}
+.stories [aria-hidden="true"] {
+  visibility: hidden;
+}
+.mobileRole {
+  display: none;
+}
+.stories h3 {
+  font-size: clamp(2rem, 2.85vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  margin-bottom: 0.8rem;
+  text-wrap: balance;
+}
+.stories p {
+  font: 400 1.05rem/1.5 var(--font-sans);
+}
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .roles {
+    grid-template-columns: 1fr 0.55fr 1fr;
+    grid-template-rows: auto;
+    gap: 0.4rem;
+  }
+  .roles button {
+    text-align: center;
+    padding: 0.5rem 0;
+  }
+  .arrow,
+  .job,
+  .date {
+    display: none;
+  }
+  .company {
+    font-size: clamp(1.12rem, 4.45vw, 2rem);
+  }
+  .mobileRole {
+    display: block;
+    font-size: 0.875rem;
+    color: #526347;
+    margin-bottom: 0.8rem;
+  }
+  .panel {
+    padding: 1rem 6% 1.5rem;
+  }
+  .replay {
+    width: 100%;
+    max-width: 30rem;
+    margin: auto;
+  }
+  .stories p {
+    font-size: 1rem;
+  }
+}
+.ink {
+  stroke: #60784e;
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  animation: draw 0.65s 2.65s both;
+}
+.enter {
+  animation: appear 0.5s 0s both;
+}
+.bid {
+  animation: rise 0.85s 0s cubic-bezier(0.24, 0.78, 0.27, 1) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(95px);
+  }
+}
+@keyframes caption {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  86% {
+    opacity: 1;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes shift {
+  0%,
+  24% {
+    transform: translateX(-154px) rotate(-5deg);
+  }
+  42%,
+  62% {
+    transform: translateX(0);
+  }
+  82%,
+  100% {
+    transform: translateX(154px) rotate(4deg);
+  }
+}
+.sheet {
+  transform-origin: 260px 120px;
+  animation: shift 4.2s both;
+}
+.cut {
+  fill: #bbc8ae;
+  stroke: none;
+}
+
+@keyframes lift {
+  0%,
+  57% {
+    translate: 0 0;
+  }
+  78% {
+    translate: 0 -9px;
+  }
+  100% {
+    translate: 0 -6px;
+  }
+}
+.chosen {
+  animation: lift 3.6s both;
+}
+@keyframes stamp {
+  0%,
+  57% {
+    translate: 0 0;
+  }
+  100% {
+    translate: 4px 4px;
+  }
+}
+.offset {
+  animation: stamp 3.6s both;
+}
+@keyframes settle {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.65;
+  }
+}
+.fade {
+  animation: settle 3.6s both;
+}
